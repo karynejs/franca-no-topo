@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>França - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0f;
+            font-family: 'DM Sans', sans-serif;
+            color: #e2e2f0;
+            min-height: 100vh;
+        }
+
+        /* TOPO */
+        .topo {
+            background: #13131a;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(to right, #002395 33%, #ffffff 33%, #ffffff 66%, #ED2939 66%) 1;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .topo-marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .topo-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(to right, #002395 33%, #ffffff 33%, #ffffff 66%, #ED2939 66%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+            color: #0a0a0f;
+        }
+
+        .bem-vindo {
+            font-size: 13px;
+            color: #6b6b8a;
+        }
+
+        .btn-menu {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #e2e2f0;
+            padding: 4px;
+        }
+
+        .btn-menu svg {
+            width: 26px;
+            height: 26px;
+        }
+        /* MENU LATERAL */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.ativo {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .menu-lateral {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 260px;
+            height: 100vh;
+            background: #13131a;
+            border-right: 1px solid #2a2a3a;
+            z-index: 300;
+            transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+        .menu-lateral.ativo {
+            left: 0;
+        }
+
+        .menu-header {
+            padding: 10px 20px 24px;
+            border-bottom: 1px solid #2a2a3a;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .menu-header p {
+            font-size: 12px;
+            color: #6b6b8a;
+            margin-top: 2px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 15px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            color: #9999bb;
+        }
+        .menu-item:hover, .menu-item.ativo {
+            background: #1a1a26;
+            color: #e2e2f0;
+            border-left-color: #7c3aed;
+        }
+
+        .menu-item span {
+            font-size: 20px;
+        }
+
+        /* CONTEÚDO */
+        .conteudo {
+            padding: 24px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .secao {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .secao.ativa {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .secao-titulo {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2a2a3a;
+        }
+        /* REGRAS */
+        .regra-card {
+            background: #13131a;
+            border: 1px solid #2a2a3a;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .regra-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c0c0d8;
+        }
+
+        .regra-proibido {
+            color: #ff4444 !important;
+            font-weight: 500;
+        }
+
+        .regra-destaque {
+            background: linear-gradient(135deg, #1a1a3a, #13131a);
+            border-color: #3a3a6a;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* MEMBROS */
+        .membro-card {
+            background: #13131a;
+            border: 1px solid #2a2a3a;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+         .membro-avatar {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(to right, #002395 33%, #ffffff 33%, #ffffff 66%, #ED2939 66%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: ‘Syne’, sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: #0a0a0f;
+            flex-shrink: 0;
+        }
+
+        .membro-info h3 {
+            font-family: ‘Syne’, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .membro-info p {
+            font-size: 13px;
+            color: #6b6b8a;
+            margin-top: 2px;
+        }
+
+        .membro-badge {
+            margin-left: auto;
+            background: #7c3aed22;
+            border: 1px solid #7c3aed;
+            color: #a855f7;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* CONQUISTAS */
+        .conquista-card {
+            background: #13131a;
+            border: 1px solid #2a2a3a;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .conquista-icone {
+            font-size: 32px;
+        }
+
+        .conquista-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .conquista-info p {
+            font-size: 12px;
+            color: #6b6b8a;
+            margin-top: 2px;
+        }
+
+        /* AVISOS */
+        .aviso-card {
+            background: #13131a;
+            border: 1px solid #2a2a3a;
+            border-left: 4px solid #7c3aed;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .aviso-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .aviso-card p {
+            font-size: 13px;
+            color: #9999bb;
+            line-height: 1.5;
+        }
+
+        /* LINKS */
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #13131a;
+            border: 1px solid #2a2a3a;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #e2e2f0;
+            transition: all 0.2s;
+        }
+
+        .link-card:hover {
+            border-color: #4a4a6a;
+            background: #1a1a26;
+        }
+
+        .link-card span {
+            font-size: 20px;
+        }
+
+        .link-card p {
+            font-size: 13px;
+            color: #6b6b8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay" onclick="fecharMenu()"></div>
+
+    <div class="menu-lateral" id="menuLateral">
+        <div class="menu-header">
+            <h2>🇫🇷 França</h2>
+            <p>Grupo Free Fire</p>
+        </div>
+        <div class="menu-item" onclick="mostrar('wins', this)">
+            <span>🏆</span> Wins
+        </div>
+        <div class="menu-item ativo" onclick="mostrar('regras', this)">
+            <span>📋</span> Regras
+        </div>
+        <div class="menu-item" onclick="mostrar('membros', this)">
+            <span>👥</span> Membros
+        </div>
+        <div class="menu-item" onclick="mostrar('conquistas', this)">
+            <span>🏆</span> Conquistas
+        </div>
+        <div class="menu-item" onclick="mostrar('avisos', this)">
+            <span>📢</span> Avisos
+        </div>
+        <div class="menu-item" onclick="mostrar('historia', this)">
+            <span>📖</span> História
+        </div>
+        </div> <!-- fecha meu-lateral-->
+    <div class="topo">
+        <div class="topo-marca">
+            <div class="topo-logo">FRA</div>
+            França
+        </div>
+        <span class="bem-vindo" id="nomeUsuario">Olá!</span>
+        <button class="btn-menu" onclick="abrirMenu()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="conteudo">
+        <!-- WINS -->
+<div class="secao" id="wins">
+    <div class="secao-titulo">🏅 Wins da França</div>
+
+    <div class="regra-card regra-destaque">
+        <p>
+            🏆 <strong>Total:</strong> 815 Vitórias • 64 Derrotas
+
+            <br><br>
+
+            📊 <strong>Ano de 2025</strong>
+
+            <br><br>
+
+            📅 Novembro | 64 • 3
+
+            <br>
+
+            📅 Dezembro | 102 • 9
+
+            <br><br>
+
+            📊 <strong>Ano de 2026</strong>
+
+            <br><br>
+
+            📅 Janeiro | 106 • 15
+
+            <br>
+
+            📅 Fevereiro | 89 • 9
+
+            <br>
+
+            📅 Março | 117 • 10
+
+            <br>
+
+            📅 Abril | 137 • 6
+
+            <br>
+
+            📅 Maio | 200 • 12
+        </p>
+    </div>
+</div>
+        <!-- REGRAS -->
+        <div class="secao ativa" id="regras">
+            <div class="secao-titulo">📋 Regras</div>
+            <div class="regra-card">
+                <p class="regra-proibido">🚫 Proibido pular contra.</p>
+            </div>
+            <div class="regra-card">
+                <p class="regra-proibido">🚫 Proibido x9.</p>
+            </div>
+            <div class="regra-card regra-destaque">
+                <p>🇫🇷 Prezamos por um grupo limpo, organizado e unido.<br><br>
+                <em>Não será tolerado nenhum tipo de desrespeito.</em><br><br>
+                Tenha consciência, respeito mútuo e saiba se colocar no seu lugar.</p>
+            </div>
+        </div>
+
+
+        <!-- MEMBROS -->
+        <div class="secao" id="membros">
+    <div class="secao-titulo">👥 Membros</div>
+
+    <!-- Miriã -->
+    <div class="membro-card">
+        <div class="membro-avatar">M</div>
+        <div class="membro-info">
+            <h3>Miriã</h3>
+            <p>Nick: Stelar</p>
+        </div>
+        <div class="membro-badge">Líder</div>
+    </div>
+
+    <!-- Isadora -->
+    <div class="membro-card">
+        <div class="membro-avatar">I</div>
+        <div class="membro-info">
+            <h3>Isadora</h3>
+            <p>Nick: Chinela</p>
+        </div>
+        <div class="membro-badge">Líder</div>
+    </div>
+
+
+    <!-- Karyne-->
+     <div class="membro-card">
+        <div class="membro-avatar">K</div>
+        <div class="membro-info">
+            <h3>Karyne</h3>
+            <p>Nick: McLaren</p>
+        </div>
+        <div class="membro-badge">Criadora do site e membro do gp</div>
+    </div>
+    </div>
+
+    <!-- HISTORIA-->
+    <div class="secao" id="historia">
+    <div class="secao-titulo">📖 História da França</div>
+
+    <div class="regra-card regra-destaque">
+        <p>
+            🇫🇷 A França foi fundada em 11/11/2025 por Stelar e Isadora, com o objetivo de criar uma comunidade unida, acolhedora e competitiva, onde suas membras pudessem desenvolver amizades, participar de eventos e viver experiências únicas dentro e fora dos jogos.
+
+            <br><br>
+
+            A inspiração para a criação da França surgiu da facção Loud Coringa, do GTA RP, cuja organização, identidade e senso de comunidade serviram como referência para o desenvolvimento do projeto.
+
+            <br><br>
+
+            Desde o início, a França buscou ir além de ser apenas um grupo de jogo. A comunidade foi construída com base no companheirismo, respeito e trabalho em equipe, promovendo campeonatos, eventos especiais, xgrupos diários, participação em lives e diversas atividades voltadas para a integração de suas membras.
+
+            <br><br>
+
+            Embora tenha começado sua trajetória no Free Fire, a França sempre teve a visão de expandir seus horizontes. Com o passar do tempo, passou a marcar presença em outros jogos, como GTA RP, Minecraft, Valorant e Roblox.
+
+            <br><br>
+
+            Além disso, foi criado o Cinema da França, um ambiente dedicado ao entretenimento e à interação entre os grupos e suas membras.
+
+            <br><br>
+
+            Mais do que uma comunidade de jogos, a França representa um projeto em constante evolução. Seu propósito é continuar crescendo, inovando e explorando novas possibilidades, mantendo sempre viva a sua essência: unir pessoas, criar memórias e construir uma comunidade forte para todas que fazem parte dela. 🇫🇷
+        </p>
+    </div>
+</div>
+
+        <!-- CONQUISTAS -->
+        <div class="secao" id="conquistas">
+            <div class="secao-titulo">🏆 Conquistas</div>
+            <div class="conquista-card">
+                <div class="conquista-icone">⚜️</div>
+                <div class="conquista-info">
+                    <h3>Grupo Fundado</h3>
+                    <p>França foi criado com sucesso!</p>
+                </div>
+            </div>
+            <div class="conquista-card">
+                <div class="conquista-icone">🇫🇷</div>
+                <div class="conquista-info">
+                    <h3>Identidade Criada</h3>
+                    <p>Site oficial do grupo no ar!</p>
+                </div>
+            </div>
+        </div>
+        <!-- AVISOS -->
+        <div class="secao" id="avisos">
+            <div class="secao-titulo">📢 Avisos</div>
+            <div class="aviso-card">
+            </div>
+            <a href="https://discord.gg/HKbKvyt3U" target="_blank" class="link-card">
+                <span>🎮</span>
+                <div><strong>Discord</strong><p>discord.gg/HKbKvyt3U</p></div>
+            </a>
+            <a href="https://www.instagram.com/ffrancaa.7" target="_blank" class="link-card">
+                <span>📸</span>
+                <div><strong>Instagram</strong><p>@ffrancaa.7</p></div>
+            </a>
+            <a href="https://www.tiktok.com/@francanotopo" target="_blank" class="link-card">
+                <span>🎵</span>
+                <div><strong>TikTok</strong><p>@francanotopo</p></div>
+            </a>
+            <a href="https://youtube.com/@francaa__7" target="_blank" class="link-card">
+                <span>▶️</span>
+                <div><strong>YouTube</strong><p>@francaa__7</p></div>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // Pega o nome salvo da tela de login
+        const params = new URLSearchParams(window.location.search);
+        const nome = params.get('nome') ? decodeURIComponent(params.get('nome')) : 'Visitante';
+        document.getElementById('nomeUsuario').textContent = 'Olá, ' + nome + '!';
+        function abrirMenu() {
+            document.getElementById('menuLateral').classList.add('ativo');
+            document.getElementById('overlay').classList.add('ativo');
+        }
+    
+        function fecharMenu() {
+            document.getElementById('menuLateral').classList.remove('ativo');
+            document.getElementById('overlay').classList.remove('ativo');
+        }
+
+        function mostrar(secao, el) {
+    document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('ativo'));
+    document.getElementById(secao).classList.add('ativa');
+    el.classList.add('ativo');
+    fecharMenu();
+}
+    </script>
+
+</body>
+</html>
